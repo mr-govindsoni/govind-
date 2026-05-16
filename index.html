@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Chamunda Jewellers live gold and silver rates, jewellery rates, and estimate calculator."
+    />
+    <meta name="theme-color" content="#080806" />
+    <title>Chamunda Jewellers | Live Gold & Silver Rates</title>
+    <link rel="stylesheet" href="/styles.css?v=5" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#rates" aria-label="Chamunda Jewellers home">
+          <img src="/assets/coin.svg" alt="" class="brand-mark" />
+          <span>
+            <span class="eyebrow">Live Bullion Rates</span>
+            <span class="brand-name">Chamunda Jewellers</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#rates">Rates</a>
+          <a href="#calculator">Estimate</a>
+          <a href="#services">Services</a>
+        </nav>
+
+        <button class="icon-button" id="refreshBtn" type="button" aria-label="Refresh rates">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 0 0-14.4-4.8L4 8" />
+            <path d="M4 4v4h4" />
+            <path d="M4 13a8 8 0 0 0 14.4 4.8L20 16" />
+            <path d="M20 20v-4h-4" />
+          </svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="rates" aria-labelledby="pageTitle">
+          <div class="hero-copy">
+            <p class="eyebrow">Gold, silver, MCX & COMEX</p>
+            <h1 id="pageTitle">Today&apos;s live bullion board</h1>
+            <p class="hero-text">
+              Real-time market rows, shop-ready jewellery rates, and a quick value estimate in
+              one clean screen.
+            </p>
+            <div class="hero-actions" aria-label="Rate tools">
+              <a class="primary-action" href="#calculator">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 4h14v16H5z" />
+                  <path d="M8 8h8" />
+                  <path d="M8 12h3" />
+                  <path d="M13 12h3" />
+                  <path d="M8 16h3" />
+                  <path d="M13 16h3" />
+                </svg>
+                Estimate
+              </a>
+              <button class="secondary-action" id="copyBoardBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 8h10v12H8z" />
+                  <path d="M6 16H4V4h10v2" />
+                </svg>
+                <span class="button-label">Copy Rates</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <img src="/assets/coin.svg" alt="" />
+          </div>
+
+          <div class="market-panel" aria-label="Live market status">
+            <section class="status-band" aria-live="polite">
+              <div>
+                <p id="marketStatus">Rates load ho rahe hain...</p>
+                <span id="sourceLine">Source connect ho raha hai</span>
+              </div>
+              <div class="live-pill" id="livePill">
+                <span></span>
+                <strong id="liveStatusLabel">LIVE</strong>
+              </div>
+            </section>
+
+            <section class="summary-grid" id="summaryGrid" aria-label="Jewellery rate highlights">
+              <article class="summary-card loading-card">
+                <span>24K Gold Sell</span>
+                <strong>--</strong>
+                <small>per 10g</small>
+              </article>
+              <article class="summary-card loading-card">
+                <span>22K HUID Sell</span>
+                <strong>--</strong>
+                <small>per 10g</small>
+              </article>
+              <article class="summary-card loading-card">
+                <span>Silver Sell</span>
+                <strong>--</strong>
+                <small>per kg</small>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <section class="rate-workspace" aria-label="Rates workspace">
+          <div class="tabs" role="tablist" aria-label="Rate views">
+            <button
+              type="button"
+              class="tab active"
+              id="tabLive"
+              data-view="live"
+              role="tab"
+              aria-selected="true"
+              aria-controls="liveView"
+            >
+              Live Rate
+            </button>
+            <button
+              type="button"
+              class="tab"
+              id="tabJewellery"
+              data-view="jewellery"
+              role="tab"
+              aria-selected="false"
+              aria-controls="jewelleryView"
+            >
+              Jewellery
+            </button>
+            <button
+              type="button"
+              class="tab"
+              id="tabMarket"
+              data-view="market"
+              role="tab"
+              aria-selected="false"
+              aria-controls="marketView"
+            >
+              Market
+            </button>
+          </div>
+
+          <section
+            class="view active"
+            id="liveView"
+            role="tabpanel"
+            aria-labelledby="tabLive"
+            aria-label="Live market rates"
+          >
+            <div class="quote-grid" id="internationalGrid"></div>
+          </section>
+
+          <section
+            class="view"
+            id="jewelleryView"
+            role="tabpanel"
+            aria-labelledby="tabJewellery"
+            aria-label="Jewellery rates"
+            hidden
+          >
+            <div class="rate-table-shell">
+              <div class="table-head jewellery-head">
+                <span>Products</span>
+                <span>Buy</span>
+                <span>Sell</span>
+              </div>
+              <div id="jewelleryTable" class="rate-list"></div>
+            </div>
+          </section>
+
+          <section
+            class="view"
+            id="marketView"
+            role="tabpanel"
+            aria-labelledby="tabMarket"
+            aria-label="MCX market rates"
+            hidden
+          >
+            <div class="rate-table-shell">
+              <div class="table-head">
+                <span>Products</span>
+                <span>Last</span>
+                <span>Change</span>
+              </div>
+              <div id="mcxTable" class="rate-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="calculator-section" id="calculator" aria-labelledby="calculatorTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Estimate</p>
+            <h2 id="calculatorTitle">Gold & silver value calculator</h2>
+          </div>
+
+          <div class="calculator">
+            <div class="field-grid">
+              <label>
+                Product
+                <select id="calcProduct">
+                  <option value="gold">Gold 24 Carat</option>
+                  <option value="gold22">Gold 22 Carat HUID</option>
+                  <option value="gold20">Gold 20 Carat HUID</option>
+                  <option value="gold18">Gold 18 Carat HUID</option>
+                  <option value="silver">Silver Chorsa / Bartan</option>
+                </select>
+              </label>
+              <label>
+                Weight
+                <input id="calcWeight" type="number" min="0" step="0.01" value="10" />
+              </label>
+              <label>
+                Unit
+                <select id="calcUnit">
+                  <option value="gram">Gram</option>
+                  <option value="tola">Tola</option>
+                  <option value="kg">Kg</option>
+                </select>
+              </label>
+              <label>
+                Making / gram
+                <input id="calcMaking" type="number" min="0" step="1" value="0" />
+              </label>
+            </div>
+
+            <label class="check-row">
+              <input id="calcGst" type="checkbox" checked />
+              <span>Include 3% GST</span>
+            </label>
+
+            <div class="calc-result">
+              <span>Approx value</span>
+              <strong id="calcTotal">--</strong>
+            </div>
+            <div class="calc-breakdown" id="calcBreakdown">
+              <span>Metal value</span>
+              <strong>--</strong>
+              <span>Making</span>
+              <strong>--</strong>
+              <span>GST</span>
+              <strong>--</strong>
+            </div>
+            <button class="share-button" id="shareEstimateBtn" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12v7h16v-7" />
+                <path d="M12 4v11" />
+                <path d="m8 8 4-4 4 4" />
+              </svg>
+              <span class="button-label">Share Estimate</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="service-band" id="services" aria-labelledby="servicesTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Store Services</p>
+            <h2 id="servicesTitle">Clear rates before every decision</h2>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <span>01</span>
+              <h3>HUID jewellery rates</h3>
+              <p>Shop-ready 22K, 20K, and 18K values derived from the live gold row.</p>
+            </article>
+            <article class="service-card">
+              <span>02</span>
+              <h3>Gold & silver estimate</h3>
+              <p>Weight, unit, making, and GST handled in one payable-value calculation.</p>
+            </article>
+            <article class="service-card">
+              <span>03</span>
+              <h3>Market reference</h3>
+              <p>MCX, COMEX, and USD/INR indicators stay visible for customer confidence.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="notice-panel" aria-label="Rate notice">
+          <p id="noticeLine">
+            Rates public market/API sources se read hote hain. Trading/investment ke liye broker
+            ya exchange feed se verify karein.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js?v=5" defer></script>
+  </body>
+</html>
